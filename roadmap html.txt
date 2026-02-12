@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Roadmap for B Tech Students - Version 6</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; box-sizing: border-box; }
+    * { font-family: 'Space Grotesk', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    .float-animation { animation: float 3s ease-in-out infinite; }
+    @keyframes pulse-glow { 0%, 100% { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); } 50% { box-shadow: 0 0 40px rgba(99, 102, 241, 0.6); } }
+    .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .card-glow { box-shadow: 0 0 40px rgba(99, 102, 241, 0.15); }
+    .module-card { transition: all 0.3s ease; }
+    .module-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(99, 102, 241, 0.2); }
+    .module-card.completed { border-color: #10b981; }
+    .quiz-modal { animation: slideUp 0.3s ease-out; max-height: 90vh; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .quiz-option { transition: all 0.2s ease; }
+    .quiz-option:hover { transform: translateX(4px); }
+    .quiz-option.selected { background-color: rgba(99, 102, 241, 0.3); border-color: #6366f1; }
+    .progress-fill { transition: width 0.8s ease-out; }
+    .year-badge { background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); }
+    .lesson-container { transition: all 0.4s ease; }
+    .lesson-content { background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 100%); }
+    .section-header { background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%); }
+    .recommended-badge { background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%); }
+    .note-card { border-left: 4px solid #6366f1; }
+    .completion-ring { position: relative; display: inline-flex; align-items: center; justify-content: center; }
+    .completion-ring svg { transform: rotate(-90deg); }
+  </style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-slate-950 text-white overflow-auto">
+  <div class="min-h-full w-full"><!-- Navigation -->
+   <nav class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-3"><span class="text-3xl">🤖</span>
+      <h1 id="nav-title" class="text-2xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">AI Roadmap for B Tech Students</h1>
+     </div>
+     <div class="flex gap-4 text-sm"><button onclick="scrollToSection('roadmap')" class="px-4 py-2 hover:text-indigo-400 transition-colors">Learning Path</button> <button onclick="scrollToSection('progress')" class="px-4 py-2 hover:text-indigo-400 transition-colors">Progress</button> <button onclick="scrollToSection('recommended')" class="px-4 py-2 hover:text-indigo-400 transition-colors">Next Steps</button>
+     </div>
+    </div>
+   </nav><!-- Hero Section -->
+   <section class="relative overflow-hidden py-16 px-6">
+    <div class="absolute inset-0 bg-gradient-to-br from-indigo-950/50 via-slate-950 to-purple-950/30"></div>
+    <div class="absolute top-20 left-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+    <div class="relative max-w-6xl mx-auto text-center">
+     <h1 id="main-title" class="text-6xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-white via-indigo-200 to-purple-200 bg-clip-text text-transparent">AI Roadmap for B Tech Students</h1>
+     <p id="subtitle" class="text-xl text-slate-400 max-w-3xl mx-auto">Learn AI with interactive modules and comprehensive quizzes across 16 topics. Track your progress and master each module step by step.</p>
+    </div>
+   </section><!-- Progress Overview -->
+   <section id="progress" class="px-6 py-8 bg-slate-900/30">
+    <div class="max-w-6xl mx-auto">
+     <div class="bg-slate-900/50 rounded-2xl p-6 border border-slate-800 card-glow">
+      <div class="flex items-center justify-between mb-4">
+       <h3 class="text-lg font-semibold text-white">Your Learning Progress</h3><span id="progress-text" class="mono text-indigo-400">0% Complete</span>
+      </div>
+      <div class="h-3 bg-slate-800 rounded-full overflow-hidden mb-6">
+       <div id="progress-bar" class="progress-fill h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: 0%"></div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+       <div class="text-center">
+        <div class="text-2xl font-bold text-indigo-400" id="modules-completed">
+         0
+        </div>
+        <div class="text-xs text-slate-500">
+         Modules Done
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-2xl font-bold text-purple-400" id="quizzes-passed">
+         0
+        </div>
+        <div class="text-xs text-slate-500">
+         Quizzes Passed
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-2xl font-bold text-green-400" id="avg-score">
+         0%
+        </div>
+        <div class="text-xs text-slate-500">
+         Average Score
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-2xl font-bold text-pink-400" id="best-score">
+         0%
+        </div>
+        <div class="text-xs text-slate-500">
+         Best Score
+        </div>
+       </div>
+       <div class="text-center">
+        <div class="text-2xl font-bold text-yellow-400" id="study-streak">
+         0
+        </div>
+        <div class="text-xs text-slate-500">
+         Study Streak 🔥
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Recommended Next Steps -->
+   <section id="recommended" class="px-6 py-16 bg-gradient-to-b from-slate-900/50 to-slate-950">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-center mb-12">📚 Recommended Next Steps</h2>
+     <div id="recommended-modules" class="grid md:grid-cols-3 gap-6"><!-- Recommended modules will be inserted here -->
+     </div>
+    </div>
+   </section><!-- Learning Path -->
+   <section id="roadmap" class="px-6 py-16">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-4xl font-bold text-center mb-16">Your Learning Path</h2>
+     <div id="roadmap-container" class="space-y-20"><!-- Years will be inserted here -->
+     </div>
+    </div>
+   </section><!-- Module Lesson Modal -->
+   <div id="lesson-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-auto">
+    <div class="quiz-modal bg-slate-900 rounded-2xl w-full border border-slate-800 my-8">
+     <div class="p-6 space-y-4 max-h-96 overflow-y-auto">
+      <div class="flex items-center justify-between sticky top-0 bg-slate-900 pb-4">
+       <h2 id="lesson-title" class="text-2xl font-bold text-white"></h2><button onclick="closeLesson()" class="text-slate-400 hover:text-white text-2xl">✕</button>
+      </div>
+      <div id="lesson-content" class="space-y-4"></div>
+      <div class="bg-slate-800/50 rounded-lg p-4 mt-4"><label class="block text-sm font-semibold text-white mb-2">📝 Study Notes</label> <textarea id="lesson-notes" placeholder="Add your notes here..." class="w-full bg-slate-700 text-white p-3 rounded-lg text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" rows="3"></textarea>
+      </div>
+      <div class="flex gap-3 sticky bottom-0 bg-slate-900 pt-4"><button onclick="closeLesson()" class="flex-1 py-2 px-4 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors"> Close </button> <button onclick="markModuleComplete()" class="flex-1 py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors font-semibold"> Take Quiz → </button>
+      </div>
+     </div>
+    </div>
+   </div><!-- Quiz Modal -->
+   <div id="quiz-modal" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50 overflow-auto">
+    <div class="quiz-modal bg-slate-900 rounded-2xl w-full max-w-2xl border border-slate-800 my-8">
+     <div class="p-6">
+      <div class="flex items-center justify-between mb-4 sticky top-0 bg-slate-900 pb-4">
+       <h2 id="quiz-title" class="text-2xl font-bold text-white"></h2><button onclick="closeQuiz()" class="text-slate-400 hover:text-white text-2xl">✕</button>
+      </div>
+      <div id="quiz-content" class="max-h-80 overflow-y-auto"></div>
+      <div id="quiz-result" class="hidden mt-6 p-4 rounded-lg bg-slate-800 border border-slate-700">
+       <div class="text-center">
+        <div id="score-display" class="text-3xl font-bold text-green-400 mb-2"></div>
+        <p id="result-message" class="text-slate-300 mb-4"></p><button onclick="saveAndCloseQuiz()" class="px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors"> Save &amp; Continue </button>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div><!-- Footer -->
+   <footer class="border-t border-slate-800 py-12 px-6 bg-slate-950">
+    <div class="max-w-6xl mx-auto text-center">
+     <p class="text-slate-500 text-sm">Master AI Your Way 🚀 • Interactive Learning with Modules &amp; Quizzes • Version 6</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      main_title: "AI Roadmap for B Tech Students",
+      subtitle: "Learn AI with interactive modules and comprehensive quizzes across 16 topics. Track your progress and master each module step by step.",
+      primary_color: "#6366f1",
+      secondary_color: "#8b5cf6",
+      background_color: "#020617",
+      text_color: "#e2e8f0",
+      accent_color: "#a855f7",
+      font_family: "Space Grotesk",
+      font_size: 16
+    };
+
+    let allLearningData = [];
+    let currentModuleData = null;
+    let lastStudyDate = null;
+
+    const roadmapData = {
+      years: [
+        {
+          year: 1,
+          title: "Foundation",
+          description: "Build your programming & math fundamentals",
+          icon: "🌱",
+          modules: [
+            { 
+              id: 1, 
+              title: "Python Fundamentals", 
+              icon: "🐍", 
+              topics: "Variables, Data Types, Control Flow",
+              duration: "4 weeks",
+              difficulty: "Beginner",
+              details: {
+                overview: "Master the essential building blocks of Python programming. Learn variables, data types, and control flow to write your first programs.",
+                keyTopics: ["Variables & Assignment", "Data Types (int, str, float, bool, list, dict)", "Operators (arithmetic, logical, comparison)", "Conditional Statements (if/elif/else)", "Loops (for, while)", "Functions & Scope"],
+                concepts: ["What are variables and why we need them", "Understanding mutable vs immutable types", "Control flow logic & program structure", "Writing reusable code with functions"],
+                examples: ["Build a calculator", "Temperature converter", "Grade calculator"],
+                tools: ["Python 3.8+", "VS Code / PyCharm", "Jupyter Notebooks"]
+              }
+            },
+            { 
+              id: 2, 
+              title: "Data Structures", 
+              icon: "📦", 
+              topics: "Lists, Tuples, Dicts, Sets",
+              duration: "3 weeks",
+              difficulty: "Beginner",
+              details: {
+                overview: "Understand how to organize and work with collections of data. Master lists, tuples, dictionaries, and sets.",
+                keyTopics: ["Lists & List Methods", "Tuples (immutable sequences)", "Dictionaries (key-value pairs)", "Sets (unique collections)", "List Comprehensions", "Nested Data Structures"],
+                concepts: ["When to use each data structure", "Time complexity (O(1), O(n), etc.)", "Memory efficiency", "Iteration patterns"],
+                examples: ["Building a phonebook (dict)", "Removing duplicates (set)", "Processing CSV data (list of dicts)"],
+                tools: ["Python built-in functions", "Collections module"]
+              }
+            },
+            { 
+              id: 3, 
+              title: "OOP Concepts", 
+              icon: "🏗️", 
+              topics: "Classes, Inheritance, Polymorphism",
+              duration: "3 weeks",
+              difficulty: "Intermediate",
+              details: {
+                overview: "Learn Object-Oriented Programming to write scalable, maintainable code.",
+                keyTopics: ["Classes & Objects", "Attributes & Methods", "Inheritance", "Polymorphism", "Encapsulation", "Magic Methods (__init__, __str__)"],
+                concepts: ["Why OOP matters", "DRY principle (Don't Repeat Yourself)", "SOLID principles intro", "Design patterns basics"],
+                examples: ["Building a Shape class hierarchy", "Creating a Game character system", "Implementing a Bank Account"],
+                tools: ["Python's OOP features", "UML Diagrams"]
+              }
+            },
+            { 
+              id: 4, 
+              title: "Linear Algebra", 
+              icon: "🔢", 
+              topics: "Vectors, Matrices, Eigenvalues",
+              duration: "4 weeks",
+              difficulty: "Intermediate",
+              details: {
+                overview: "Essential mathematics for machine learning. Understand vectors, matrices, and transformations.",
+                keyTopics: ["Vectors & Vector Operations", "Matrices & Matrix Operations", "Determinants", "Eigenvalues & Eigenvectors", "Matrix Decomposition (SVD, QR)", "Norms & Distances"],
+                concepts: ["Geometric interpretation of vectors", "Linear transformations", "Solving systems of equations", "Why eigenvalues matter in ML"],
+                examples: ["Image transformations", "PCA (Principal Component Analysis)", "Singular Value Decomposition"],
+                tools: ["NumPy", "Matplotlib", "Wolfram Alpha"]
+              }
+            }
+          ]
+        },
+        {
+          year: 2,
+          title: "Core ML",
+          description: "Dive into Machine Learning fundamentals",
+          icon: "🚀",
+          modules: [
+            { 
+              id: 5, 
+              title: "ML Basics", 
+              icon: "🤖", 
+              topics: "Regression, Classification, Clustering",
+              duration: "5 weeks",
+              difficulty: "Intermediate",
+              details: {
+                overview: "Understand the three main paradigms of machine learning and how algorithms learn from data.",
+                keyTopics: ["Supervised Learning", "Unsupervised Learning", "Regression (Linear, Polynomial)", "Classification (Logistic, Decision Trees)", "Clustering (K-Means, DBSCAN)", "Model Evaluation"],
+                concepts: ["Training vs Testing data", "Overfitting & Underfitting", "Loss functions", "Optimization basics"],
+                examples: ["House price prediction (regression)", "Email spam detection (classification)", "Customer segmentation (clustering)"],
+                tools: ["Scikit-learn", "TensorFlow", "XGBoost"]
+              }
+            },
+            { 
+              id: 6, 
+              title: "Data Science", 
+              icon: "📊", 
+              topics: "Pandas, Matplotlib, Data Cleaning",
+              duration: "4 weeks",
+              difficulty: "Intermediate",
+              details: {
+                overview: "Master data manipulation and visualization. Learn to explore, clean, and prepare data for analysis.",
+                keyTopics: ["Data Loading & Inspection", "Data Cleaning (missing values, duplicates)", "Data Transformation", "EDA (Exploratory Data Analysis)", "Visualization (plots, histograms, heatmaps)", "Feature Extraction"],
+                concepts: ["Data quality assessment", "Statistical summaries", "Data distribution analysis", "Correlation & causation"],
+                examples: ["Analyzing COVID-19 data", "Stock market analysis", "Customer behavior patterns"],
+                tools: ["Pandas", "Matplotlib", "Seaborn", "Plotly"]
+              }
+            },
+            { 
+              id: 7, 
+              title: "Probability & Stats", 
+              icon: "📈", 
+              topics: "Distributions, Hypothesis Testing",
+              duration: "4 weeks",
+              difficulty: "Intermediate",
+              details: {
+                overview: "Statistical foundations for data-driven decision making and model validation.",
+                keyTopics: ["Probability Distributions", "Descriptive Statistics", "Hypothesis Testing", "P-values & Confidence Intervals", "A/B Testing", "Bayesian Thinking"],
+                concepts: ["Random variables", "Normal distribution", "Central Limit Theorem", "Statistical significance"],
+                examples: ["A/B testing for marketing campaigns", "Quality control in manufacturing", "Medical diagnosis probability"],
+                tools: ["SciPy", "Statsmodels", "NumPy"]
+              }
+            },
+            { 
+              id: 8, 
+              title: "Feature Engineering", 
+              icon: "⚙️", 
+              topics: "Feature Selection, Scaling, Encoding",
+              duration: "3 weeks",
+              difficulty: "Advanced",
+              details: {
+                overview: "Prepare your data for machine learning models. Create meaningful features that improve model performance.",
+                keyTopics: ["Feature Scaling (Normalization, Standardization)", "Categorical Encoding (One-Hot, Label)", "Feature Selection (Correlation, Mutual Info)", "Handling Missing Values", "Feature Creation", "Dimensionality Reduction"],
+                concepts: ["Feature importance", "Curse of dimensionality", "Domain knowledge in features", "Data leakage"],
+                examples: ["Creating features from timestamps", "Text to numeric features", "Polynomial features"],
+                tools: ["Scikit-learn preprocessing", "Category Encoders"]
+              }
+            }
+          ]
+        },
+        {
+          year: 3,
+          title: "Deep Learning",
+          description: "Master neural networks & specialization",
+          icon: "🧠",
+          modules: [
+            { 
+              id: 9, 
+              title: "Deep Learning", 
+              icon: "🧠", 
+              topics: "CNNs, RNNs, Backpropagation",
+              duration: "6 weeks",
+              difficulty: "Advanced",
+              details: {
+                overview: "Neural networks at scale. Learn architectures that power modern AI.",
+                keyTopics: ["Perceptrons & Neural Networks", "Activation Functions (ReLU, Sigmoid, Tanh)", "Backpropagation Algorithm", "CNNs for Images", "RNNs for Sequences", "LSTM & GRU"],
+                concepts: ["Forward propagation", "Gradient descent", "Vanishing/Exploding gradients", "Convolutional operations"],
+                examples: ["Image classification (MNIST, CIFAR-10)", "Handwriting recognition", "Time series forecasting"],
+                tools: ["TensorFlow/Keras", "PyTorch", "PyTorch Lightning"]
+              }
+            },
+            { 
+              id: 10, 
+              title: "NLP Basics", 
+              icon: "💬", 
+              topics: "Transformers, BERT, GPT",
+              duration: "4 weeks",
+              difficulty: "Advanced",
+              details: {
+                overview: "Master natural language processing. Understand how machines read and understand text.",
+                keyTopics: ["Text Preprocessing", "Word Embeddings (Word2Vec, GloVe)", "Sequence Models", "Attention Mechanism", "Transformers", "BERT & GPT Fine-tuning"],
+                concepts: ["Tokenization", "Embeddings space", "Self-attention", "Positional encoding"],
+                examples: ["Sentiment analysis", "Text classification", "Named Entity Recognition"],
+                tools: ["Hugging Face Transformers", "NLTK", "spaCy"]
+              }
+            },
+            { 
+              id: 11, 
+              title: "Computer Vision", 
+              icon: "👁️", 
+              topics: "Image Processing, Detection",
+              duration: "4 weeks",
+              difficulty: "Advanced",
+              details: {
+                overview: "Make machines see and understand images like humans do.",
+                keyTopics: ["Image Processing Basics", "CNN Architectures (VGG, ResNet)", "Object Detection (YOLO, R-CNN)", "Semantic Segmentation", "Instance Segmentation", "Transfer Learning"],
+                concepts: ["Convolution operation", "Pooling", "Feature maps", "Bounding boxes"],
+                examples: ["Face detection", "Medical image analysis", "Autonomous driving perception"],
+                tools: ["OpenCV", "PyTorch Vision", "YOLO"]
+              }
+            },
+            { 
+              id: 12, 
+              title: "Generative AI", 
+              icon: "✨", 
+              topics: "GANs, VAEs, Diffusion Models",
+              duration: "4 weeks",
+              difficulty: "Advanced",
+              details: {
+                overview: "Learn to generate new, original data. Understand the frontier of AI.",
+                keyTopics: ["Generative Models", "GANs (Generative Adversarial Networks)", "Variational Autoencoders (VAE)", "Diffusion Models", "Score-Based Models", "Evaluation Metrics (FID, IS)"],
+                concepts: ["Generator vs Discriminator", "Latent space", "Mode collapse", "Denoising process"],
+                examples: ["Face generation", "Art style transfer", "Image inpainting"],
+                tools: ["PyTorch", "Hugging Face Diffusers", "Stable Diffusion"]
+              }
+            }
+          ]
+        },
+        {
+          year: 4,
+          title: "Production",
+          description: "Deploy models & prepare for career",
+          icon: "🏭",
+          modules: [
+            { 
+              id: 13, 
+              title: "MLOps", 
+              icon: "🚀", 
+              topics: "Docker, Kubernetes, CI/CD",
+              duration: "5 weeks",
+              difficulty: "Advanced",
+              details: {
+                overview: "Deploy and manage ML models at scale. Learn production best practices.",
+                keyTopics: ["Containerization (Docker)", "Container Orchestration (Kubernetes)", "CI/CD Pipelines", "Model Versioning", "Monitoring & Logging", "Infrastructure as Code"],
+                concepts: ["Microservices", "Scalability", "Fault tolerance", "Blue-green deployment"],
+                examples: ["Dockerizing a ML model", "K8s deployment", "ML pipeline automation"],
+                tools: ["Docker", "Kubernetes", "Jenkins", "GitLab CI"]
+              }
+            },
+            { 
+              id: 14, 
+              title: "Model Deployment", 
+              icon: "🌐", 
+              topics: "APIs, Serving, Scaling",
+              duration: "4 weeks",
+              difficulty: "Advanced",
+              details: {
+                overview: "Serve ML models to production applications. Build scalable prediction systems.",
+                keyTopics: ["REST APIs (Flask, FastAPI)", "Model Serving (TensorFlow Serving, TorchServe)", "Load Balancing", "Caching", "Model Versioning", "A/B Testing"],
+                concepts: ["Latency & throughput", "Scalability patterns", "Batch vs real-time", "Model compression"],
+                examples: ["Building a prediction API", "Load balancing setup", "Model canary deployment"],
+                tools: ["FastAPI", "Flask", "TensorFlow Serving", "BentoML"]
+              }
+            },
+            { 
+              id: 15, 
+              title: "Ethics in AI", 
+              icon: "⚖️", 
+              topics: "Bias, Fairness, Explainability",
+              duration: "3 weeks",
+              difficulty: "Intermediate",
+              details: {
+                overview: "Build responsible AI. Understand ethical implications and best practices.",
+                keyTopics: ["Bias in Data & Models", "Fairness Metrics", "Explainability (LIME, SHAP)", "Privacy (Differential Privacy)", "Transparency", "Regulatory Compliance (GDPR, EU AI Act)"],
+                concepts: ["Algorithmic fairness", "Model interpretability", "Data privacy", "Responsible disclosure"],
+                examples: ["Bias audit of a model", "SHAP explanations", "Privacy-preserving ML"],
+                tools: ["Fairness Toolkit", "LIME", "SHAP", "AI Explainability 360"]
+              }
+            },
+            { 
+              id: 16, 
+              title: "Portfolio Building", 
+              icon: "💼", 
+              topics: "Projects, GitHub, Interviews",
+              duration: "Ongoing",
+              difficulty: "Beginner",
+              details: {
+                overview: "Build your professional presence. Showcase your skills to land your dream role.",
+                keyTopics: ["End-to-End Projects", "GitHub Best Practices", "Documentation & Blogs", "Open Source Contribution", "Interview Preparation", "Networking"],
+                concepts: ["Project scoping", "Code quality", "Technical writing", "Collaboration"],
+                examples: ["Kaggle competition submission", "Open source PR", "Research paper summary"],
+                tools: ["GitHub", "Kaggle", "Medium", "LinkedIn"]
+              }
+            }
+          ]
+        }
+      ]
+    };
+
+    const quizzes = {
+      "Python Fundamentals": [
+        { q: "What is a list in Python?", opts: ["Immutable", "Mutable sequence", "Dictionary", "Set"], a: 1 },
+        { q: "The 'def' keyword is used for?", opts: ["Class", "Function", "Variable", "Module"], a: 1 },
+        { q: "What does len() function return?", opts: ["Last element", "Count of items", "First element", "Sum"], a: 1 }
+      ],
+      "Data Structures": [
+        { q: "Time complexity of accessing list element?", opts: ["O(n)", "O(1)", "O(log n)", "O(n²)"], a: 1 },
+        { q: "LIFO principle belongs to?", opts: ["Queue", "Stack", "List", "Array"], a: 1 },
+        { q: "Are Python 3.7+ dicts ordered?", opts: ["No", "Yes", "Sometimes", "Only with strings"], a: 1 }
+      ],
+      "OOP Concepts": [
+        { q: "Encapsulation means?", opts: ["Hiding data", "Public access", "Inheritance", "Polymorphism"], a: 0 },
+        { q: "Does Python support multiple inheritance?", opts: ["No", "Yes", "Only in Python 3", "Not recommended"], a: 1 },
+        { q: "Method overriding is?", opts: ["Change name", "Redefine parent method", "Create new method", "Delete method"], a: 1 }
+      ],
+      "Linear Algebra": [
+        { q: "A matrix is?", opts: ["1D array", "2D array", "Number", "String"], a: 1 },
+        { q: "Matrix transpose operation does?", opts: ["Flip rows/cols", "Flip signs", "Multiply by 2", "Add 1"], a: 0 },
+        { q: "A vector is?", opts: ["2D", "1D array", "3D", "Text"], a: 1 }
+      ],
+      "ML Basics": [
+        { q: "Supervised learning requires?", opts: ["No labels", "Labels", "Random data", "Images only"], a: 1 },
+        { q: "Regression predicts?", opts: ["Categories", "Continuous values", "Images", "Text"], a: 1 },
+        { q: "Classification task predicts?", opts: ["Continuous values", "Discrete categories", "Time series", "Location"], a: 1 }
+      ],
+      "Data Science": [
+        { q: "EDA stands for?", opts: ["Electronic", "Exploratory Data Analysis", "Extra", "Error"], a: 1 },
+        { q: "What library is used for data manipulation?", opts: ["NumPy", "Pandas", "Matplotlib", "Scikit-learn"], a: 1 },
+        { q: "Data cleaning includes?", opts: ["Sorting", "Removing errors", "Creation", "Deletion"], a: 1 }
+      ],
+      "Probability & Stats": [
+        { q: "Normal distribution looks like?", opts: ["Uniform", "Bell curve", "Linear", "Random"], a: 1 },
+        { q: "P-value represents?", opts: ["Parameter", "Probability value", "Power", "Prediction"], a: 1 },
+        { q: "Hypothesis testing is?", opts: ["Guessing", "Statistical method", "Assumption", "Data"], a: 1 }
+      ],
+      "Feature Engineering": [
+        { q: "Feature scaling purpose?", opts: ["Irrelevant", "Normalize data", "Delete features", "Add features"], a: 1 },
+        { q: "One-hot encoding converts?", opts: ["Delete", "Categories to binary", "Binary to cat", "Random"], a: 1 },
+        { q: "Feature selection means?", opts: ["All features", "Choose relevant features", "Random pick", "No selection"], a: 1 }
+      ],
+      "Deep Learning": [
+        { q: "Neural networks are inspired by?", opts: ["Biological", "Brain-inspired", "Internet", "Data"], a: 1 },
+        { q: "CNN is best for?", opts: ["Text", "Images", "Time series", "Graphs"], a: 1 },
+        { q: "Backpropagation updates?", opts: ["Inputs", "Outputs", "Weights", "Data"], a: 2 }
+      ],
+      "NLP Basics": [
+        { q: "NLP stands for?", opts: ["Network", "Natural Language Processing", "Numerical", "Neural"], a: 1 },
+        { q: "Transformer uses?", opts: ["RNN only", "Self-attention", "CNN only", "Linear"], a: 1 },
+        { q: "BERT is?", opts: ["Basic", "Bidirectional Encoder Representations", "Binary", "Base"], a: 1 }
+      ],
+      "Computer Vision": [
+        { q: "CNNs learn?", opts: ["Connected", "Image features", "Random", "Linear"], a: 1 },
+        { q: "Object detection performs?", opts: ["Classification only", "Localization + classification", "Segmentation", "Counting"], a: 1 },
+        { q: "YOLO is known for?", opts: ["Slow inference", "Real-time detection", "Theoretical", "Outdated"], a: 1 }
+      ],
+      "Generative AI": [
+        { q: "GAN has?", opts: ["One network", "Generator & Discriminator", "Three networks", "Five networks"], a: 1 },
+        { q: "VAE and GAN are?", opts: ["Same", "Different architectures", "Only speed differs", "Identical"], a: 1 },
+        { q: "Diffusion models are?", opts: ["Old technique", "State-of-the-art", "Simple approach", "Not useful"], a: 1 }
+      ],
+      "MLOps": [
+        { q: "Docker is used for?", opts: ["Image editing", "Containerization", "Database", "API"], a: 1 },
+        { q: "Model serving can use?", opts: ["TensorFlow", "FastAPI", "Both", "Neither"], a: 2 },
+        { q: "Kubernetes orchestrates?", opts: ["Databases", "Containers", "Languages", "Frameworks"], a: 1 }
+      ],
+      "Model Deployment": [
+        { q: "API is used for?", opts: ["Database access", "Model serving", "Storage", "Caching"], a: 1 },
+        { q: "Scaling models handles?", opts: ["Reduce size", "Increase load", "Delete", "Archive"], a: 1 },
+        { q: "Load balancing distributes?", opts: ["Data", "Requests", "Cache", "Compression"], a: 1 }
+      ],
+      "Ethics in AI": [
+        { q: "Bias in AI means?", opts: ["Accuracy", "Unfair outcomes", "Speed", "Memory"], a: 1 },
+        { q: "Fairness ensures?", opts: ["Speed", "Equitable treatment", "Accuracy only", "No rules"], a: 1 },
+        { q: "Responsible AI focuses on?", opts: ["Profit", "Ethical practices", "Speed", "Control"], a: 1 }
+      ],
+      "Portfolio Building": [
+        { q: "Portfolio demonstrates?", opts: ["Wasted time", "Your skills", "Nothing", "Money loss"], a: 1 },
+        { q: "Include in portfolio?", opts: ["Games", "Projects", "Photos", "Passwords"], a: 1 },
+        { q: "GitHub is?", opts: ["No importance", "Maybe important", "Very important", "Experts only"], a: 2 }
+      ]
+    };
+
+    let currentQuizData = null;
+
+    function getDifficultyColor(difficulty) {
+      const colors = {
+        "Beginner": "bg-green-900/30 border-green-600 text-green-300",
+        "Intermediate": "bg-yellow-900/30 border-yellow-600 text-yellow-300",
+        "Advanced": "bg-red-900/30 border-red-600 text-red-300"
+      };
+      return colors[difficulty] || colors.Intermediate;
+    }
+
+    function getRecommendedModules() {
+      const completed = new Set(allLearningData.filter(d => d.module_completed).map(d => d.module_name));
+      let recommended = [];
+
+      for (let year of roadmapData.years) {
+        for (let module of year.modules) {
+          if (!completed.has(module.title)) {
+            const allPrev = roadmapData.years.flatMap(y => y.modules).slice(0, module.id - 1);
+            const prevCompleted = allPrev.filter(m => completed.has(m.title));
+            
+            if (prevCompleted.length === allPrev.length || module.id <= 5) {
+              recommended.push({ ...module, year: year.year });
+              if (recommended.length === 3) break;
+            }
+          }
+        }
+        if (recommended.length === 3) break;
+      }
+
+      return recommended;
+    }
+
+    function renderRecommended() {
+      const container = document.getElementById('recommended-modules');
+      const recommended = getRecommendedModules();
+
+      if (recommended.length === 0) {
+        container.innerHTML = '<div class="col-span-full text-center py-8 text-slate-400">🎉 All modules completed! Congrats on your journey!</div>';
+        return;
+      }
+
+      container.innerHTML = recommended.map(module => `
+        <div class="bg-slate-900/80 rounded-2xl p-6 border border-slate-800 hover:border-purple-600 transition-all group cursor-pointer" onclick="openLesson(${module.id}, '${module.title}', ${module.year})">
+          <div class="recommended-badge w-12 h-12 rounded-lg flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">✨</div>
+          <h3 class="text-lg font-semibold text-white mb-2">${module.title}</h3>
+          <p class="text-xs text-slate-400 mb-3">${module.topics}</p>
+          <div class="space-y-2">
+            <div class="inline-block px-2 py-1 bg-purple-900/30 border border-purple-600 text-purple-300 text-xs rounded">Next Step</div>
+            <div class="flex items-center gap-2 text-xs text-slate-400">
+              <span>⏱️ ${module.duration}</span>
+            </div>
+          </div>
+          <button onclick="event.stopPropagation(); openLesson(${module.id}, '${module.title}', ${module.year})" class="w-full mt-4 py-2 px-4 bg-purple-600 hover:bg-purple-700 text-white rounded-lg transition-colors text-sm font-medium">
+            Start Learning
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmap-container');
+      let html = '';
+
+      roadmapData.years.forEach((yearData, idx) => {
+        html += `
+          <div class="relative">
+            <div class="flex items-center gap-4 mb-8">
+              <div class="year-badge w-16 h-16 rounded-2xl flex items-center justify-center text-2xl font-bold shadow-lg shadow-indigo-500/30 float-animation z-10" style="animation-delay: ${idx * 0.5}s;">
+                ${yearData.year}
+              </div>
+              <div>
+                <h2 class="text-3xl font-bold text-white">${yearData.title}</h2>
+                <p class="text-slate-400">${yearData.description}</p>
+              </div>
+            </div>
+
+            <div class="ml-20 md:ml-0 grid md:grid-cols-2 gap-6 mb-8">
+              ${yearData.modules.map(module => {
+                const isCompleted = allLearningData.some(d => d.module_name === module.title && d.module_completed);
+                return `
+                  <div class="module-card bg-slate-900/80 rounded-2xl p-6 border border-slate-800 card-glow ${isCompleted ? 'completed' : ''}" id="module-${module.id}">
+                    <div class="flex items-center justify-between mb-4">
+                      <div class="flex items-center gap-3">
+                        <span class="text-3xl">${module.icon}</span>
+                        <div>
+                          <h3 class="text-lg font-semibold text-white">${module.title}</h3>
+                          <p class="text-xs text-slate-400">Module ${module.id}</p>
+                        </div>
+                      </div>
+                      ${isCompleted ? '<span class="text-2xl">✅</span>' : ''}
+                    </div>
+                    <div class="mb-4 space-y-2">
+                      <div class="flex items-center gap-2 text-sm text-slate-300">
+                        <span>📝</span>
+                        <span class="text-xs">${module.topics}</span>
+                      </div>
+                      <div class="flex items-center gap-2 text-sm text-slate-300">
+                        <span>⏱️</span>
+                        <span class="text-xs">${module.duration}</span>
+                      </div>
+                      <div class="inline-block px-2 py-1 ${getDifficultyColor(module.difficulty)} border rounded text-xs font-semibold">
+                        ${module.difficulty}
+                      </div>
+                    </div>
+                    <div class="space-y-2">
+                      <button onclick="openLesson(${module.id}, '${module.title}', ${yearData.year})" class="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm font-medium">
+                        Learn Module
+                      </button>
+                      <button onclick="openQuiz(${module.id}, '${module.title}', ${yearData.year})" class="w-full py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors text-sm font-medium">
+                        Take Quiz
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            ${idx < roadmapData.years.length - 1 ? `
+              <div class="flex justify-center mb-12">
+                <div class="w-1 h-20 bg-gradient-to-b from-indigo-500 to-purple-500 rounded-full"></div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function getModuleDetails(moduleId) {
+      for (let year of roadmapData.years) {
+        for (let module of year.modules) {
+          if (module.id === moduleId) {
+            return { module, year };
+          }
+        }
+      }
+      return null;
+    }
+
+    function openLesson(moduleId, title, year) {
+      const data = getModuleDetails(moduleId);
+      if (!data) return;
+      
+      const { module, year: yearData } = data;
+      const details = module.details;
+      
+      currentModuleData = { moduleId, title, year };
+      
+      let contentHTML = `
+        <div class="section-header rounded-lg p-4 mb-3">
+          <p class="text-slate-300"><strong>Overview:</strong> ${details.overview}</p>
+        </div>
+
+        <div class="bg-slate-800/50 rounded-lg p-4 mb-3">
+          <h3 class="text-indigo-300 font-semibold mb-2">📚 Key Topics</h3>
+          <ul class="text-slate-300 space-y-1 text-sm">
+            ${details.keyTopics.map(topic => `<li>• ${topic}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="bg-slate-800/50 rounded-lg p-4 mb-3">
+          <h3 class="text-purple-300 font-semibold mb-2">💡 Core Concepts</h3>
+          <ul class="text-slate-300 space-y-1 text-sm">
+            ${details.concepts.map(concept => `<li>• ${concept}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="bg-slate-800/50 rounded-lg p-4 mb-3">
+          <h3 class="text-green-300 font-semibold mb-2">🎯 Real-World Examples</h3>
+          <ul class="text-slate-300 space-y-1 text-sm">
+            ${details.examples.map(example => `<li>• ${example}</li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="bg-slate-800/50 rounded-lg p-4">
+          <h3 class="text-blue-300 font-semibold mb-2">🛠️ Tools & Libraries</h3>
+          <ul class="text-slate-300 space-y-1 text-sm">
+            ${details.tools.map(tool => `<li>• ${tool}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+      
+      document.getElementById('lesson-title').textContent = title;
+      document.getElementById('lesson-content').innerHTML = contentHTML;
+      document.getElementById('lesson-notes').value = '';
+      document.getElementById('lesson-modal').classList.remove('hidden');
+    }
+
+    function closeLesson() {
+      document.getElementById('lesson-modal').classList.add('hidden');
+      currentModuleData = null;
+    }
+
+    async function markModuleComplete() {
+      if (!window.dataSdk || !currentModuleData) return;
+      
+      const { moduleId, title, year } = currentModuleData;
+      const notes = document.getElementById('lesson-notes').value;
+      
+      await window.dataSdk.create({
+        id: `module-${moduleId}-${Date.now()}`,
+        year: year,
+        module_name: title,
+        module_completed: true,
+        quiz_score: 0,
+        quiz_taken: false,
+        notes: notes,
+        createdAt: new Date().toISOString()
+      });
+      
+      closeLesson();
+      openQuiz(moduleId, title, year);
+    }
+
+    function openQuiz(moduleId, title, year) {
+      const quizData = quizzes[title];
+      if (!quizData) {
+        alert('Quiz not found for this module');
+        return;
+      }
+
+      currentQuizData = { moduleId, title, year, quizData };
+      renderQuiz(quizData);
+      document.getElementById('quiz-title').textContent = `${title} Quiz`;
+      document.getElementById('quiz-modal').classList.remove('hidden');
+    }
+
+    function renderQuiz(quizData) {
+      const container = document.getElementById('quiz-content');
+      document.getElementById('quiz-result').classList.add('hidden');
+      
+      let html = '<div class="space-y-6">';
+      quizData.forEach((q, idx) => {
+        html += `
+          <div class="bg-slate-800/50 p-4 rounded-lg border border-slate-700">
+            <p class="text-white font-semibold mb-3">${idx + 1}. ${q.q}</p>
+            <div class="space-y-2">
+              ${q.opts.map((opt, optIdx) => `
+                <label class="quiz-option flex items-center p-3 rounded-lg border border-slate-600 hover:bg-slate-700/50 transition-colors cursor-pointer">
+                  <input type="radio" name="q${idx}" value="${optIdx}" class="w-4 h-4">
+                  <span class="ml-3 text-slate-300">${opt}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      });
+      
+      html += '</div>';
+      html += `<button onclick="submitQuiz()" class="mt-6 w-full py-2 px-4 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors font-semibold">Submit Quiz</button>`;
+      
+      container.innerHTML = html;
+    }
+
+    function submitQuiz() {
+      if (!currentQuizData) return;
+      
+      const quizData = currentQuizData.quizData;
+      let correct = 0;
+      
+      quizData.forEach((q, idx) => {
+        const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+        if (selected && parseInt(selected.value) === q.a) {
+          correct++;
+        }
+      });
+      
+      const percentage = Math.round((correct / quizData.length) * 100);
+      
+      document.getElementById('quiz-content').innerHTML = '';
+      document.getElementById('score-display').textContent = `${percentage}%`;
+      document.getElementById('result-message').textContent = `You got ${correct} out of ${quizData.length} questions correct! ${percentage >= 70 ? '✅ Passed!' : '❌ Need 70% to pass'}`;
+      document.getElementById('quiz-result').classList.remove('hidden');
+    }
+
+    async function saveAndCloseQuiz() {
+      if (!window.dataSdk || !currentQuizData) return;
+      
+      const scoreDisplay = document.getElementById('score-display').textContent;
+      const percentage = parseInt(scoreDisplay);
+      const { moduleId, title, year } = currentQuizData;
+      
+      await window.dataSdk.create({
+        id: `quiz-${moduleId}-${Date.now()}`,
+        year: year,
+        module_name: title,
+        module_completed: true,
+        quiz_score: percentage,
+        quiz_taken: true,
+        notes: "",
+        createdAt: new Date().toISOString()
+      });
+
+      const moduleCard = document.getElementById(`module-${moduleId}`);
+      if (moduleCard && percentage >= 70) {
+        moduleCard.classList.add('completed');
+      }
+      
+      closeQuiz();
+      renderRecommended();
+    }
+
+    function closeQuiz() {
+      document.getElementById('quiz-modal').classList.add('hidden');
+      currentQuizData = null;
+    }
+
+    function scrollToSection(id) {
+      const element = document.getElementById(id);
+      if (element) element.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function calculateStreak() {
+      if (!allLearningData || allLearningData.length === 0) return 0;
+      
+      const today = new Date();
+      let streak = 0;
+      
+      let currentDate = new Date(today);
+      while (true) {
+        const dateStr = currentDate.toISOString().split('T')[0];
+        const dayHasActivity = allLearningData.some(d => {
+          const actDate = new Date(d.createdAt).toISOString().split('T')[0];
+          return actDate === dateStr;
+        });
+        
+        if (dayHasActivity) {
+          streak++;
+          currentDate.setDate(currentDate.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      
+      return streak;
+    }
+
+    async function updateStats() {
+      if (!allLearningData || allLearningData.length === 0) {
+        document.getElementById('modules-completed').textContent = '0';
+        document.getElementById('quizzes-passed').textContent = '0';
+        document.getElementById('avg-score').textContent = '0%';
+        document.getElementById('best-score').textContent = '0%';
+        document.getElementById('study-streak').textContent = '0';
+        document.getElementById('progress-bar').style.width = '0%';
+        document.getElementById('progress-text').textContent = '0% Complete';
+        return;
+      }
+
+      const completedModules = new Set(allLearningData.filter(d => d.module_completed).map(d => d.module_name)).size;
+      const quizzesTaken = allLearningData.filter(d => d.quiz_taken).length;
+      const quizzesPassed = allLearningData.filter(d => d.quiz_taken && d.quiz_score >= 70).length;
+      const avgScore = quizzesTaken > 0 
+        ? Math.round(allLearningData.filter(d => d.quiz_taken).reduce((sum, d) => sum + d.quiz_score, 0) / quizzesTaken)
+        : 0;
+      const bestScore = allLearningData.filter(d => d.quiz_taken).length > 0 
+        ? Math.max(...allLearningData.filter(d => d.quiz_taken).map(d => d.quiz_score))
+        : 0;
+      const streak = calculateStreak();
+      
+      document.getElementById('modules-completed').textContent = completedModules;
+      document.getElementById('quizzes-passed').textContent = quizzesPassed;
+      document.getElementById('avg-score').textContent = `${avgScore}%`;
+      document.getElementById('best-score').textContent = `${bestScore}%`;
+      document.getElementById('study-streak').textContent = streak;
+      
+      const totalModules = 16;
+      const progress = Math.round((completedModules / totalModules) * 100);
+      
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+      document.getElementById('progress-text').textContent = `${progress}% Complete`;
+    }
+
+    async function initSDK() {
+      if (!window.dataSdk) return;
+      
+      const handler = {
+        onDataChanged(data) {
+          allLearningData = data;
+          updateStats();
+          renderRoadmap();
+          renderRecommended();
+        }
+      };
+      
+      await window.dataSdk.init(handler);
+    }
+
+    async function onConfigChange(config) {
+      const mainTitle = document.getElementById('main-title');
+      const subtitle = document.getElementById('subtitle');
+      
+      if (mainTitle) mainTitle.textContent = config.main_title || defaultConfig.main_title;
+      if (subtitle) subtitle.textContent = config.subtitle || defaultConfig.subtitle;
+
+      const customFont = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${customFont}, sans-serif`;
+
+      const baseSize = config.font_size || defaultConfig.font_size;
+      if (mainTitle) mainTitle.style.fontSize = `${baseSize * 3.75}px`;
+      if (subtitle) subtitle.style.fontSize = `${baseSize * 1.25}px`;
+
+      document.body.style.backgroundColor = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["subtitle", config.subtitle || defaultConfig.subtitle]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    renderRoadmap();
+    renderRecommended();
+    initSDK();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cc9eddb167279e6',t:'MTc3MDg3NjY5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
